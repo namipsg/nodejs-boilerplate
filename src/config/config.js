@@ -1,8 +1,4 @@
-const dotenv = require('dotenv');
-const path = require('path');
-const Joi = require('joi');
-
-dotenv.config({ path: path.join(__dirname, '../../.env') });
+import Joi from 'joi';
 
 const envVarsSchema = Joi.object()
   .keys({
@@ -32,16 +28,11 @@ if (error) {
   throw new Error(`Config validation error: ${error.message}`);
 }
 
-module.exports = {
+const config = {
   env: envVars.NODE_ENV,
   port: envVars.PORT,
   mongoose: {
     url: envVars.MONGODB_URL + (envVars.NODE_ENV === 'test' ? '-test' : ''),
-    options: {
-      useCreateIndex: true,
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    },
   },
   jwt: {
     secret: envVars.JWT_SECRET,
@@ -62,3 +53,5 @@ module.exports = {
     from: envVars.EMAIL_FROM,
   },
 };
+
+export default config;

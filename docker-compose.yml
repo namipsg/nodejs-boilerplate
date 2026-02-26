@@ -1,32 +1,25 @@
-version: '3'
-
 services:
   node-app:
     build: .
-    image: node-app
-    environment:
-      - MONGODB_URL=mongodb://mongodb:27017/node-boilerplate
     ports:
       - '3000:3000'
     depends_on:
       - mongodb
-    volumes:
-      - .:/usr/src/node-app
-    networks:
-      - node-network
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017/node-boilerplate
+    healthcheck:
+      test: ['CMD', 'wget', '--no-verbose', '--tries=1', '--spider', 'http://localhost:3000/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 
   mongodb:
-    image: mongo:4.2.1-bionic
+    image: mongo:7-jammy
     ports:
       - '27017:27017'
     volumes:
       - dbdata:/data/db
-    networks:
-      - node-network
 
 volumes:
   dbdata:
-
-networks:
-  node-network:
-    driver: bridge

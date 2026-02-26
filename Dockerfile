@@ -1,15 +1,27 @@
-FROM node:alpine
+# ---- Build Stage ----
+FROM node:22-alpine AS builder
 
-RUN mkdir -p /usr/src/node-app && chown -R node:node /usr/src/node-app
+WORKDIR /app
 
-WORKDIR /usr/src/node-app
+COPY package.json package-lock.json* ./
+RUN npm ci --only=production
 
-COPY package.json yarn.lock ./
+# ---- Production Stage ----
+FROM node:22-alpine
 
-USER node
+# Create non-root user
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
-RUN yarn install --pure-lockfile
+WORKDIR /app
 
-COPY --chown=node:node . .
+COPY --from=builder /app/node_modules ./node_modules
+COPY . .
+
+# Security hardening
+RUN chown -R appuser:appgroup /app
+
+USER appuser
 
 EXPOSE 3000
+
+CMD ["node", "src/index.js"]

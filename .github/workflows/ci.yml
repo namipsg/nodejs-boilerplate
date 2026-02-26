@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run prettier
+
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run coverage
+        env:
+          NODE_ENV: test
+          MONGODB_URL: mongodb://localhost:27017/node-boilerplate
+          JWT_SECRET: test-jwt-secret
+          JWT_ACCESS_EXPIRATION_MINUTES: 30
+          JWT_REFRESH_EXPIRATION_DAYS: 30
+          JWT_RESET_PASSWORD_EXPIRATION_MINUTES: 10
+          JWT_VERIFY_EMAIL_EXPIRATION_MINUTES: 10
