@@ -1,440 +1,288 @@
-# RESTful API Node Server Boilerplate
+# Node.js Express Boilerplate — Production-Ready REST API Starter with MongoDB, JWT Auth & Docker
 
-[![Build Status](https://travis-ci.org/hagopj13/node-express-boilerplate.svg?branch=master)](https://travis-ci.org/hagopj13/node-express-boilerplate)
-[![Coverage Status](https://coveralls.io/repos/github/hagopj13/node-express-boilerplate/badge.svg?branch=master)](https://coveralls.io/github/hagopj13/node-express-boilerplate?branch=master)
+[![CI](https://github.com/namipsg/nodejs-boilerplate/actions/workflows/ci.yml/badge.svg)](https://github.com/namipsg/nodejs-boilerplate/actions/workflows/ci.yml)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org)
+[![Express](https://img.shields.io/badge/express-v5-blue.svg)](https://expressjs.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A boilerplate/starter project for quickly building RESTful APIs using Node.js, Express, and Mongoose.
+**The fastest way to start building a secure, scalable Node.js REST API.** Skip weeks of boilerplate setup — get authentication, validation, testing, Docker, CI/CD, and API documentation out of the box.
 
-By running a single command, you will get a production-ready Node.js app installed and fully configured on your machine. The app comes with many built-in features, such as authentication using JWT, request validation, unit and integration tests, continuous integration, docker support, API documentation, pagination, etc. For more details, check the features list below.
+Built on the foundation of [hagopj13/node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate), fully modernized with **ES Modules**, **Express 5**, and **Node.js 20+** best practices.
 
-## Quick Start
+---
 
-To create a project, simply run:
+## ⚡ Why This Boilerplate?
+
+Most Node.js boilerplates are either too minimal or too opinionated. This one gives you **everything you need** to ship production APIs — without locking you into a framework:
+
+- 🔐 **JWT authentication & role-based authorization** — Register, login, refresh tokens, password reset, email verification
+- ✅ **113 passing tests** — Full unit + integration test coverage with Jest 29
+- 🐳 **Docker-ready** — Multi-stage builds, non-root user, MongoDB 7, health checks
+- 📖 **Auto-generated API docs** — Swagger UI available at `/v1/docs`
+- 🛡️ **Security hardened** — Helmet, CORS, rate limiting, NoSQL injection protection
+- 🧩 **Clean architecture** — Controller → Service → Model pattern with Joi validation
+- 🚀 **Zero-config dev experience** — Native `--watch` and `--env-file`, no extra tooling
+
+## 🆕 Modernized for 2025
+
+This project takes the battle-tested architecture of [node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate) and brings every dependency, pattern, and tool up to current standards:
+
+| | Before | Now |
+|---|--------|-----|
+| **Module System** | CommonJS (`require`) | ES Modules (`import`/`export`) |
+| **Express** | v4.17 | **v5.1** |
+| **Mongoose** | v5.7 | **v8.12** |
+| **Node.js** | ≥12 | **≥20** |
+| **Test Runner** | Jest 26 | **Jest 29** with ESM support |
+| **Linter** | ESLint 7 + `.eslintrc.json` | **ESLint 9** flat config |
+| **CI/CD** | Travis CI | **GitHub Actions** |
+| **Docker** | Node 12, Mongo 4.2 | **Node 22 Alpine, Mongo 7** |
+| **Date Library** | moment.js (300KB) | **dayjs** (2KB) |
+| **Dev Server** | nodemon | **Native `--watch`** |
+| **Env Variables** | dotenv + cross-env | **Native `--env-file`** |
+| **Process Manager** | PM2 | **Container orchestrator** |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org) v20 or higher
+- [MongoDB](https://www.mongodb.com) (local, Docker, or [Atlas](https://www.mongodb.com/cloud/atlas))
+
+### Installation
 
 ```bash
-npx create-nodejs-express-app <project-name>
-```
-
-Or
-
-```bash
-npm init nodejs-express-app <project-name>
-```
-
-## Manual Installation
-
-If you would still prefer to do the installation manually, follow these steps:
-
-Clone the repo:
-
-```bash
-git clone --depth 1 https://github.com/hagopj13/node-express-boilerplate.git
-cd node-express-boilerplate
-npx rimraf ./.git
-```
-
-Install the dependencies:
-
-```bash
-yarn install
-```
-
-Set the environment variables:
-
-```bash
+git clone --depth 1 https://github.com/namipsg/nodejs-boilerplate.git
+cd nodejs-boilerplate
+npm install
 cp .env.example .env
-
-# open .env and modify the environment variables (if needed)
 ```
 
-## Table of Contents
-
-- [Features](#features)
-- [Commands](#commands)
-- [Environment Variables](#environment-variables)
-- [Project Structure](#project-structure)
-- [API Documentation](#api-documentation)
-- [Error Handling](#error-handling)
-- [Validation](#validation)
-- [Authentication](#authentication)
-- [Authorization](#authorization)
-- [Logging](#logging)
-- [Custom Mongoose Plugins](#custom-mongoose-plugins)
-- [Linting](#linting)
-- [Contributing](#contributing)
-
-## Features
-
-- **NoSQL database**: [MongoDB](https://www.mongodb.com) object data modeling using [Mongoose](https://mongoosejs.com)
-- **Authentication and authorization**: using [passport](http://www.passportjs.org)
-- **Validation**: request data validation using [Joi](https://github.com/hapijs/joi)
-- **Logging**: using [winston](https://github.com/winstonjs/winston) and [morgan](https://github.com/expressjs/morgan)
-- **Testing**: unit and integration tests using [Jest](https://jestjs.io)
-- **Error handling**: centralized error handling mechanism
-- **API documentation**: with [swagger-jsdoc](https://github.com/Surnet/swagger-jsdoc) and [swagger-ui-express](https://github.com/scottie1984/swagger-ui-express)
-- **Process management**: advanced production process management using [PM2](https://pm2.keymetrics.io)
-- **Dependency management**: with [Yarn](https://yarnpkg.com)
-- **Environment variables**: using [dotenv](https://github.com/motdotla/dotenv) and [cross-env](https://github.com/kentcdodds/cross-env#readme)
-- **Security**: set security HTTP headers using [helmet](https://helmetjs.github.io)
-- **Santizing**: sanitize request data against xss and query injection
-- **CORS**: Cross-Origin Resource-Sharing enabled using [cors](https://github.com/expressjs/cors)
-- **Compression**: gzip compression with [compression](https://github.com/expressjs/compression)
-- **CI**: continuous integration with [Travis CI](https://travis-ci.org)
-- **Docker support**
-- **Code coverage**: using [coveralls](https://coveralls.io)
-- **Code quality**: with [Codacy](https://www.codacy.com)
-- **Git hooks**: with [husky](https://github.com/typicode/husky) and [lint-staged](https://github.com/okonet/lint-staged)
-- **Linting**: with [ESLint](https://eslint.org) and [Prettier](https://prettier.io)
-- **Editor config**: consistent editor configuration using [EditorConfig](https://editorconfig.org)
-
-## Commands
-
-Running locally:
+### Run in Development
 
 ```bash
-yarn dev
+npm run dev
 ```
 
-Running in production:
+Your API is live at `http://localhost:3000` with hot reload and Swagger docs at `/v1/docs`.
+
+### Run with Docker
 
 ```bash
-yarn start
+# Development (with hot reload)
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+# Production
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up
 ```
 
-Testing:
+---
 
-```bash
-# run all tests
-yarn test
+## 📦 Built-in Features
 
-# run all tests in watch mode
-yarn test:watch
+### Authentication & Security
 
-# run test coverage
-yarn coverage
-```
+- **JWT-based authentication** — Access tokens + refresh tokens with configurable expiration
+- **Role-based access control (RBAC)** — Define permissions per role in `src/config/roles.js`
+- **Password reset & email verification** — Full flow with token-based validation
+- **Security headers** — [Helmet](https://helmetjs.github.io) with sensible defaults
+- **Rate limiting** — Protect auth endpoints from brute-force attacks
+- **NoSQL injection protection** — Request sanitization with [express-mongo-sanitize](https://github.com/fiznool/express-mongo-sanitize)
+- **CORS** — Pre-configured cross-origin resource sharing
 
-Docker:
+### API Development
 
-```bash
-# run docker container in development mode
-yarn docker:dev
+- **Request validation** — Schema-based validation with [Joi](https://joi.dev/)
+- **Centralized error handling** — Consistent error responses with `ApiError` class
+- **Pagination** — Built-in `paginate` Mongoose plugin with sorting and filtering
+- **API documentation** — Auto-generated Swagger/OpenAPI docs from route comments
+- **Health check endpoint** — `GET /health` for container orchestration and uptime monitoring
 
-# run docker container in production mode
-yarn docker:prod
+### Developer Experience
 
-# run all tests in a docker container
-yarn docker:test
-```
+- **ES Modules** — Modern `import`/`export` syntax throughout the codebase
+- **Hot reload** — Node.js native `--watch` flag (no extra dependencies)
+- **Native env loading** — `--env-file` flag (no dotenv needed)
+- **Git hooks** — Automatic linting on commit with [Husky](https://github.com/typicode/husky) + [lint-staged](https://github.com/okonet/lint-staged)
+- **Code formatting** — [ESLint](https://eslint.org/) v9 + [Prettier](https://prettier.io/)
+- **EditorConfig** — Consistent editor settings across IDEs
 
-Linting:
+### Testing & CI/CD
 
-```bash
-# run ESLint
-yarn lint
+- **113 passing tests** — Comprehensive unit + integration test suite
+- **Jest 29** — Modern test runner with native ESM support
+- **GitHub Actions** — Automated lint + test pipeline on every push and PR
+- **Test coverage** — HTML, lcov, and text reporters included
 
-# fix ESLint errors
-yarn lint:fix
+### Infrastructure
 
-# run prettier
-yarn prettier
+- **Multi-stage Docker build** — Optimized production images with Node 22 Alpine
+- **Non-root container** — Security-hardened Docker setup
+- **MongoDB 7** — Latest stable database with named volumes
+- **Docker Compose** — Separate dev, prod, and test configurations
+- **Health checks** — Docker-level health monitoring via `/health` endpoint
 
-# fix prettier errors
-yarn prettier:fix
-```
+---
 
-## Environment Variables
-
-The environment variables can be found and modified in the `.env` file. They come with these default values:
-
-```bash
-# Port number
-PORT=3000
-
-# URL of the Mongo DB
-MONGODB_URL=mongodb://127.0.0.1:27017/node-boilerplate
-
-# JWT
-# JWT secret key
-JWT_SECRET=thisisasamplesecret
-# Number of minutes after which an access token expires
-JWT_ACCESS_EXPIRATION_MINUTES=30
-# Number of days after which a refresh token expires
-JWT_REFRESH_EXPIRATION_DAYS=30
-
-# SMTP configuration options for the email service
-# For testing, you can use a fake SMTP service like Ethereal: https://ethereal.email/create
-SMTP_HOST=email-server
-SMTP_PORT=587
-SMTP_USERNAME=email-server-username
-SMTP_PASSWORD=email-server-password
-EMAIL_FROM=support@yourapp.com
-```
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-src\
- |--config\         # Environment variables and configuration related things
- |--controllers\    # Route controllers (controller layer)
- |--docs\           # Swagger files
- |--middlewares\    # Custom express middlewares
- |--models\         # Mongoose models (data layer)
- |--routes\         # Routes
- |--services\       # Business logic (service layer)
- |--utils\          # Utility classes and functions
- |--validations\    # Request data validation schemas
- |--app.js          # Express app
- |--index.js        # App entry point
+src/
+├── config/         # Environment config, logger, passport, roles
+├── controllers/    # Route controllers (thin — delegate to services)
+├── docs/           # Swagger/OpenAPI definition
+├── middlewares/     # Auth, validation, error handling, rate limiting
+├── models/         # Mongoose models and plugins (toJSON, paginate)
+├── routes/         # API route definitions with Swagger annotations
+├── services/       # Business logic layer
+├── utils/          # Utility functions (ApiError, catchAsync, pick)
+├── validations/    # Joi validation schemas
+├── app.js          # Express app configuration
+└── index.js        # Entry point — DB connection and server startup
 ```
 
-## API Documentation
+---
 
-To view the list of available APIs and their specifications, run the server and go to `http://localhost:3000/v1/docs` in your browser. This documentation page is automatically generated using the [swagger](https://swagger.io/) definitions written as comments in the route files.
+## 🔌 API Endpoints
 
-### API Endpoints
+### Auth Routes
 
-List of available routes:
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `POST` | `/v1/auth/register` | Register a new user | No |
+| `POST` | `/v1/auth/login` | Login with email & password | No |
+| `POST` | `/v1/auth/refresh-tokens` | Refresh expired access token | No |
+| `POST` | `/v1/auth/forgot-password` | Send password reset email | No |
+| `POST` | `/v1/auth/reset-password` | Reset password with token | No |
+| `POST` | `/v1/auth/send-verification-email` | Send email verification | Yes |
+| `POST` | `/v1/auth/verify-email` | Verify email with token | No |
 
-**Auth routes**:\
-`POST /v1/auth/register` - register\
-`POST /v1/auth/login` - login\
-`POST /v1/auth/refresh-tokens` - refresh auth tokens\
-`POST /v1/auth/forgot-password` - send reset password email\
-`POST /v1/auth/reset-password` - reset password\
-`POST /v1/auth/send-verification-email` - send verification email\
-`POST /v1/auth/verify-email` - verify email
+### User Routes
 
-**User routes**:\
-`POST /v1/users` - create a user\
-`GET /v1/users` - get all users\
-`GET /v1/users/:userId` - get user\
-`PATCH /v1/users/:userId` - update user\
-`DELETE /v1/users/:userId` - delete user
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `POST` | `/v1/users` | Create a user | Admin |
+| `GET` | `/v1/users` | List all users (paginated) | Admin |
+| `GET` | `/v1/users/:userId` | Get user by ID | Authenticated |
+| `PATCH` | `/v1/users/:userId` | Update user | Owner/Admin |
+| `DELETE` | `/v1/users/:userId` | Delete user | Owner/Admin |
 
-## Error Handling
+### Health
 
-The app has a centralized error handling mechanism.
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/health` | Server status, uptime, timestamp |
 
-Controllers should try to catch the errors and forward them to the error handling middleware (by calling `next(error)`). For convenience, you can also wrap the controller inside the catchAsync utility wrapper, which forwards the error.
+---
+
+## 🛠️ Usage Guide
+
+### Error Handling
+
+Throw `ApiError` from anywhere — the centralized error handler catches it:
 
 ```javascript
-const catchAsync = require('../utils/catchAsync');
-
-const controller = catchAsync(async (req, res) => {
-  // this error will be forwarded to the error handling middleware
-  throw new Error('Something wrong happened');
-});
-```
-
-The error handling middleware sends an error response, which has the following format:
-
-```json
-{
-  "code": 404,
-  "message": "Not found"
-}
-```
-
-When running in development mode, the error response also contains the error stack.
-
-The app has a utility ApiError class to which you can attach a response code and a message, and then throw it from anywhere (catchAsync will catch it).
-
-For example, if you are trying to get a user from the DB who is not found, and you want to send a 404 error, the code should look something like:
-
-```javascript
-const httpStatus = require('http-status');
-const ApiError = require('../utils/ApiError');
-const User = require('../models/User');
+import httpStatus from 'http-status';
+import ApiError from '../utils/ApiError.js';
 
 const getUser = async (userId) => {
   const user = await User.findById(userId);
   if (!user) {
     throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
   }
+  return user;
 };
 ```
 
-## Validation
+Error response format:
 
-Request data is validated using [Joi](https://joi.dev/). Check the [documentation](https://joi.dev/api/) for more details on how to write Joi validation schemas.
+```json
+{
+  "code": 404,
+  "message": "User not found"
+}
+```
 
-The validation schemas are defined in the `src/validations` directory and are used in the routes by providing them as parameters to the `validate` middleware.
+### Request Validation
+
+Define schemas with Joi and apply via the `validate` middleware:
 
 ```javascript
-const express = require('express');
-const validate = require('../../middlewares/validate');
-const userValidation = require('../../validations/user.validation');
-const userController = require('../../controllers/user.controller');
+import express from 'express';
+import validate from '../../middlewares/validate.js';
+import * as userValidation from '../../validations/user.validation.js';
+import userController from '../../controllers/user.controller.js';
 
 const router = express.Router();
 
 router.post('/users', validate(userValidation.createUser), userController.createUser);
 ```
 
-## Authentication
+### Authentication
 
-To require authentication for certain routes, you can use the `auth` middleware.
-
-```javascript
-const express = require('express');
-const auth = require('../../middlewares/auth');
-const userController = require('../../controllers/user.controller');
-
-const router = express.Router();
-
-router.post('/users', auth(), userController.createUser);
-```
-
-These routes require a valid JWT access token in the Authorization request header using the Bearer schema. If the request does not contain a valid access token, an Unauthorized (401) error is thrown.
-
-**Generating Access Tokens**:
-
-An access token can be generated by making a successful call to the register (`POST /v1/auth/register`) or login (`POST /v1/auth/login`) endpoints. The response of these endpoints also contains refresh tokens (explained below).
-
-An access token is valid for 30 minutes. You can modify this expiration time by changing the `JWT_ACCESS_EXPIRATION_MINUTES` environment variable in the .env file.
-
-**Refreshing Access Tokens**:
-
-After the access token expires, a new access token can be generated, by making a call to the refresh token endpoint (`POST /v1/auth/refresh-tokens`) and sending along a valid refresh token in the request body. This call returns a new access token and a new refresh token.
-
-A refresh token is valid for 30 days. You can modify this expiration time by changing the `JWT_REFRESH_EXPIRATION_DAYS` environment variable in the .env file.
-
-## Authorization
-
-The `auth` middleware can also be used to require certain rights/permissions to access a route.
+Protect any route with the `auth` middleware:
 
 ```javascript
-const express = require('express');
-const auth = require('../../middlewares/auth');
-const userController = require('../../controllers/user.controller');
+// Require authentication only
+router.get('/profile', auth(), userController.getProfile);
 
-const router = express.Router();
-
+// Require authentication + specific permission
 router.post('/users', auth('manageUsers'), userController.createUser);
 ```
 
-In the example above, an authenticated user can access this route only if that user has the `manageUsers` permission.
+### Pagination
 
-The permissions are role-based. You can view the permissions/rights of each role in the `src/config/roles.js` file.
-
-If the user making the request does not have the required permissions to access this route, a Forbidden (403) error is thrown.
-
-## Logging
-
-Import the logger from `src/config/logger.js`. It is using the [Winston](https://github.com/winstonjs/winston) logging library.
-
-Logging should be done according to the following severity levels (ascending order from most important to least important):
+Use the built-in `paginate` plugin on any Mongoose model:
 
 ```javascript
-const logger = require('<path to src>/config/logger');
-
-logger.error('message'); // level 0
-logger.warn('message'); // level 1
-logger.info('message'); // level 2
-logger.http('message'); // level 3
-logger.verbose('message'); // level 4
-logger.debug('message'); // level 5
-```
-
-In development mode, log messages of all severity levels will be printed to the console.
-
-In production mode, only `info`, `warn`, and `error` logs will be printed to the console.\
-It is up to the server (or process manager) to actually read them from the console and store them in log files.\
-This app uses pm2 in production mode, which is already configured to store the logs in log files.
-
-Note: API request information (request url, response code, timestamp, etc.) are also automatically logged (using [morgan](https://github.com/expressjs/morgan)).
-
-## Custom Mongoose Plugins
-
-The app also contains 2 custom mongoose plugins that you can attach to any mongoose model schema. You can find the plugins in `src/models/plugins`.
-
-```javascript
-const mongoose = require('mongoose');
-const { toJSON, paginate } = require('./plugins');
-
-const userSchema = mongoose.Schema(
-  {
-    /* schema definition here */
-  },
-  { timestamps: true }
+const result = await User.paginate(
+  { role: 'user' },
+  { sortBy: 'name:asc', limit: 10, page: 1 }
 );
-
-userSchema.plugin(toJSON);
-userSchema.plugin(paginate);
-
-const User = mongoose.model('User', userSchema);
+// → { results: [...], page: 1, limit: 10, totalPages: 5, totalResults: 48 }
 ```
 
-### toJSON
+### Logging
 
-The toJSON plugin applies the following changes in the toJSON transform call:
-
-- removes \_\_v, createdAt, updatedAt, and any schema path that has private: true
-- replaces \_id with id
-
-### paginate
-
-The paginate plugin adds the `paginate` static method to the mongoose schema.
-
-Adding this plugin to the `User` model schema will allow you to do the following:
+Structured logging with Winston:
 
 ```javascript
-const queryUsers = async (filter, options) => {
-  const users = await User.paginate(filter, options);
-  return users;
-};
+import logger from './config/logger.js';
+
+logger.info('Server started on port 3000');
+logger.error('Database connection failed', { error: err.message });
 ```
 
-The `filter` param is a regular mongo filter.
+---
 
-The `options` param can have the following (optional) fields:
+## ⚙️ Commands Reference
 
-```javascript
-const options = {
-  sortBy: 'name:desc', // sort order
-  limit: 5, // maximum results per page
-  page: 2, // page number
-};
-```
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server with hot reload |
+| `npm start` | Start production server |
+| `npm test` | Run all tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run coverage` | Generate test coverage report |
+| `npm run lint` | Check code with ESLint |
+| `npm run lint:fix` | Auto-fix ESLint issues |
+| `npm run prettier` | Check code formatting |
+| `npm run prettier:fix` | Auto-fix formatting |
 
-The plugin also supports sorting by multiple criteria (separated by a comma): `sortBy: name:desc,role:asc`
+---
 
-The `paginate` method returns a Promise, which fulfills with an object having the following properties:
+## 🙏 Acknowledgments
 
-```json
-{
-  "results": [],
-  "page": 2,
-  "limit": 5,
-  "totalPages": 10,
-  "totalResults": 48
-}
-```
+This project is built on top of [node-express-boilerplate](https://github.com/hagopj13/node-express-boilerplate) by [Hagop Jamkojian](https://github.com/hagopj13). The original project established an excellent architectural foundation — clean separation of concerns, comprehensive testing, and thoughtful design patterns — that made this modernization possible.
 
-## Linting
-
-Linting is done using [ESLint](https://eslint.org/) and [Prettier](https://prettier.io).
-
-In this app, ESLint is configured to follow the [Airbnb JavaScript style guide](https://github.com/airbnb/javascript/tree/master/packages/eslint-config-airbnb-base) with some modifications. It also extends [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier) to turn off all rules that are unnecessary or might conflict with Prettier.
-
-To modify the ESLint configuration, update the `.eslintrc.json` file. To modify the Prettier configuration, update the `.prettierrc.json` file.
-
-To prevent a certain file or directory from being linted, add it to `.eslintignore` and `.prettierignore`.
-
-To maintain a consistent coding style across different IDEs, the project contains `.editorconfig`
-
-## Contributing
-
-Contributions are more than welcome! Please check out the [contributing guide](CONTRIBUTING.md).
-
-## Inspirations
-
+Additional inspirations:
 - [danielfsousa/express-rest-es2017-boilerplate](https://github.com/danielfsousa/express-rest-es2017-boilerplate)
 - [madhums/node-express-mongoose](https://github.com/madhums/node-express-mongoose)
 - [kunalkapadia/express-mongoose-es6-rest-api](https://github.com/kunalkapadia/express-mongoose-es6-rest-api)
 
-## License
+## 📄 License
 
-[MIT](LICENSE)
+[MIT](LICENSE) — Use it for anything. Attribution appreciated but not required.

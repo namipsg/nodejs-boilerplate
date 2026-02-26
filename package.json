@@ -4,7 +4,7 @@
   "description": "A production-ready Node.js REST API boilerplate using Express and MongoDB",
   "type": "module",
   "main": "src/index.js",
-  "repository": "https://github.com/hagopj13/node-express-boilerplate.git",
+  "repository": "https://github.com/namipsg/nodejs-boilerplate.git",
   "author": "Hagop Jamkojian <hagopj13@gmail.com>",
   "license": "MIT",
   "engines": {
